@@ -1,0 +1,67 @@
+---
+import { computeVisibility, type SectionId, type SiteData } from '../lib/visibility';
+import profile from '../data/profile.json';
+import experience from '../data/experience.json';
+import organization from '../data/organization.json';
+import education from '../data/education.json';
+import skills from '../data/skills.json';
+import projects from '../data/projects.json';
+import certificates from '../data/certificates.json';
+import awards from '../data/awards.json';
+
+const data = {
+  profile,
+  experience,
+  organization,
+  education,
+  skills,
+  projects,
+  certificates,
+  awards,
+} as unknown as SiteData;
+
+// UI Terms stay in English in both languages.
+const LABELS: Record<SectionId, string> = {
+  home: 'Home',
+  about: 'About',
+  skills: 'Skills',
+  portfolio: 'Portfolio',
+  contact: 'Contact',
+};
+
+const { navLinks } = computeVisibility(data);
+---
+<header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
+  <div
+    class="mx-auto flex h-[var(--navbar-height)] max-w-5xl items-center gap-2 px-3 sm:px-4"
+  >
+    <nav aria-label="Main" class="min-w-0 flex-1 overflow-x-auto">
+      <ul class="flex flex-nowrap items-center gap-0.5 sm:gap-2">
+        {
+          navLinks.map((id) => (
+            <li class="shrink-0">
+              <a
+                href={`#${id}`}
+                class="inline-flex min-h-11 items-center rounded-md px-2 text-sm text-muted transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-accent sm:px-3 sm:text-base"
+              >
+                {LABELS[id]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="flex shrink-0 items-center gap-1">
+      <slot name="actions" />
+    </div>
+  </div>
+</header>
+
+<style>
+  nav {
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+</style>

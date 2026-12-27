@@ -1,0 +1,75 @@
+# Progress: Khelsea Personal Website
+
+Spec: `.kiro/specs/khelsea-personal-website/` (requirements.md, design.md, tasks.md)
+Project context: `.kiro/steering/project-context.md`
+
+## Stages
+
+| Stage | Name | Status | Notes |
+|-------|------|--------|-------|
+| 1 | Project scaffold and project memory | Done | Astro + Tailwind + TS scaffold, env check, project memory, Vitest + fast-check. `npm run build` and `npm test` pass. |
+| 2 | Data models and core helpers | Done | Types, i18n, media URL, gallery, visibility, prefs helpers, and placeholder JSON data. `npm test` (16 tests), `npm run build`, and `npx astro check` (0 errors) pass. |
+| 3 | Base layout, navbar, toggles, and footer | Done | BaseLayout, Navbar, Toggles, Footer wired into `index.astro` with a placeholder `#home` section. Checked at 360/430/768/1280px in dark and light: no horizontal scroll, navbar one row (57px), language and theme persist after reload. `npm test` (16), `npm run build`, `npx astro check` (0 errors) pass. |
+| 4 | Home section | Done | `Home.astro` wired into `index.astro` (photo with edge glow, role line, short bio, CV button). Checked at 360px and 1280px in dark and light: no horizontal scroll (scrollWidth equals clientWidth). `npm test` (16), `npm run build`, `npx astro check` (0 errors) pass. Open issues below. |
+| 5 | About section | Not started | |
+| 6 | CV preview page | Not started | |
+| 7 | Skills section | Not started | |
+| 8 | Portfolio galleries | Not started | |
+| 9 | Contact section | Not started | |
+| 10 | Quality checks | Not started | |
+| 11 | Deployment | Not started | |
+| 12 | GitHub contribution graph (optional) | Not started | |
+
+## Key decisions
+
+- Static Astro site, Tailwind CSS, Vanilla JS, TypeScript. No UI framework, no charting library, no backend, no form, no admin dashboard.
+- Hosting on Cloudflare Pages. Media on Cloudflare R2 (`cdn.khelsea.my.id`). Base URLs come from `.env` (`PUBLIC_CDN_BASE_URL`, `PUBLIC_API_BASE_URL`).
+- Content lives in JSON Data Files in Git. All images are already WebP.
+- Indonesian is the default language, English is second. UI Terms stay English. Descriptive Text falls back to the other language when empty.
+- Dark theme by default with a light toggle. Sticky navbar: Home, About, Skills, Portfolio, Contact.
+- Tests: Vitest and fast-check.
+
+## Stage 1 files created
+
+`package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `.env.example`, `.gitignore`, `scripts/check-env.mjs`, `src/pages/index.astro`, `src/styles/global.css`, `tests/sample.test.ts`, `docs/PROGRESS.md`, `.kiro/steering/project-context.md`.
+
+## Decision changes in Stage 1
+
+- Versions: Astro 7, Tailwind CSS 4 (via `@tailwindcss/vite`), Vitest 5, fast-check 5, TypeScript 6.
+- `scripts/check-env.mjs` requires both `PUBLIC_CDN_BASE_URL` and `PUBLIC_API_BASE_URL`, even though the Worker is optional. Set both (placeholder values are fine) before `npm run build`.
+- fast-check is imported as `import * as fc from 'fast-check'`.
+
+## Stage 2 files created
+
+- Helpers: `src/lib/types.ts`, `src/lib/env.ts`, `src/lib/i18n.ts`, `src/lib/media.ts`, `src/lib/gallery.ts`, `src/lib/visibility.ts`, `src/lib/prefs.ts`.
+- Data (placeholders): `src/data/profile.json`, `experience.json`, `organization.json`, `education.json`, `cv.json`, `skills.json`, `projects.json`, `certificates.json`, `awards.json`.
+- Tests: `src/lib/i18n.test.ts`, `src/lib/media.test.ts`, `src/lib/visibility.test.ts`, `tests/gallery.test.ts`.
+
+## Decisions in Stage 2
+
+- `computeVisibility`: Contact section visibility is based on `profile.email` and `profile.socials`.
+- Optional property tests 2.6-2.10 were skipped and are not done. fast-check is available if they are added later.
+
+## OPEN ISSUES (Owner action needed)
+
+- **Home photo is now transparent but low resolution.** `public/photo/home.webp` is 320x320 with alpha (all four corners alpha 0, center 255). At hero size (about 600 to 840 px wide) it is upscaled 2 to 2.6x and looks soft. A 960x960 transparent export would fix it; then update `width`/`height` in `Home.astro`. There is also a tiny stray semi-transparent speck in the empty area upper-left of the figure (visible as a dot next to the greeting); erase it when re-exporting.
+- **`/cv` link is dead** until Stage 6 (CV preview page) is built.
+
+## Stage 4 files created
+
+`src/components/Home.astro`, `public/photo/home.webp`, and an edit to `src/pages/index.astro`.
+
+## Decision changes in Stage 4
+
+- Home content comes from `src/data/profile.json`. Role line and bio are still placeholders until the Owner supplies final text.
+- New Home layout: on md and up, three columns (`1fr auto 1fr`) with the photo in the center (w-60 at md, w-[30rem] capped at 34rem tall at lg). Left column: greeting, name, role (right-aligned). Right column: bio and CV button. DOM order is greeting, role, bio, CV, then photo; grid placement and `order-first` put the photo first on mobile (centered, stacked). Glow (drop-shadow rim light and blurred blob) is kept. Checked at 360, 768, and 1280 in dark and light: no horizontal scroll. `npm test`, build, and `astro check` pass.
+- A `:focus-visible` rule for the CV button was added in `Home.astro`; checks were re-run after it.
+- Hero rework (Owner feedback: bigger photo, bigger text, text next to photo, dark main theme): section is `min-h-[calc(100svh-var(--navbar-height))]`. Photo width: `min(88vw, 60svh)` on mobile, `min(62svh, 38vw)` at md, `min(78svh, 48vw)` at lg (about 614 px at 1280x800, 842 px at 1920x1080). Name is `text-5xl` up to `lg:text-7xl`, role `text-xl` to `lg:text-3xl`, bio `text-lg` to `lg:text-xl`. Text columns overlap the photo box by 40 to 64 px (the photo has transparent margins). `main` in `index.astro` widened from `max-w-5xl` to `max-w-[90rem]` so the large name fits at 1920; the navbar stays at `max-w-5xl`. Dark is confirmed as default (no stored value gives `data-theme=dark`). Checked at 360, 768, 1280, 1920 in dark and light: no horizontal scroll. Tests (16), build, and `astro check` pass.
+
+## Next stage
+
+Stage 5: About section. Do not start until the Owner asks ("lanjutkan"). Needs from the Owner: experience, organization, and education entries. For each: title, place, period, and a short description (Indonesian first, English later).
+
+## Working rule
+
+One stage at a time. At each checkpoint, update this file and stop to ask the Owner for review. Do not start the next stage until the Owner asks.

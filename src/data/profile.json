@@ -1,0 +1,11 @@
+{
+  "name": "Khelsea Mourinho Sihotang",
+  "greeting": { "id": "Halo, saya", "en": "Hi, I'm" },
+  "role": { "id": "Informatics Student", "en": "Informatics Student" },
+  "bio": {
+    "id": "Mahasiswa Informatika yang saat ini fokus mengeksplorasi sistem ERP, khususnya Odoo. Tertarik melihat bagaimana software yang rapi bisa membantu alur kerja bisnis berjalan lebih efisien.",
+    "en": "An Informatics student currently focused on exploring ERP systems, particularly Odoo. I'm interested in how clean software helps business workflows run more efficiently."
+  },
+  "email": "",
+  "socials": { "instagram": "", "linkedin": "", "github": "" }
+}

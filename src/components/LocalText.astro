@@ -1,0 +1,22 @@
+---
+import { pickText } from '../lib/i18n';
+import type { Localized } from '../lib/types';
+
+interface Props {
+  text: Localized;
+}
+
+const { text } = Astro.props;
+const id = pickText(text, 'id');
+const en = pickText(text, 'en');
+---
+
+<span class="lt" data-l="id">{id}</span><span class="lt" data-l="en">{en}</span>
+
+<style is:global>
+  /* Show only the active language. Indonesian is the default when data-lang is absent. */
+  html[data-lang='en'] .lt[data-l='id'],
+  html:not([data-lang='en']) .lt[data-l='en'] {
+    display: none;
+  }
+</style>
