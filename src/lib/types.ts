@@ -23,9 +23,17 @@ export interface CvData {
 
 /** Used by experience, organization, and education. */
 export interface TimelineEntry {
+  /** Top line, bold: institution or organization name. */
   title: string;
-  subtitle?: string;
-  period?: string;
+  /** Second line, large bold: program, department, or role. */
+  heading?: Localized;
+  /** Third line, small: place, faculty, or parent institution. */
+  place?: string;
+  /** Small badge next to the place, for example "Undergraduate". */
+  tag?: Localized;
+  /** Right side of the top line, for example "2025" or "2025 - Present". */
+  period?: Localized;
+  /** Optional last line, for example "GPA: 3,98" or a short description. */
   text?: Localized;
 }
 

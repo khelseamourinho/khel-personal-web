@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "title": "Universitas Sultan Ageng Tirtayasa",
+    "heading": { "id": "Informatika GPA: 3,97", "en": "Informatics GPA: 3.98" },
+    "place": "Fakultas Teknik UNTIRTA",
+    "tag": { "id": "Undergraduate", "en": "Undergraduate" },
+    "period": { "id": "2025 - sekarang", "en": "2025 - Present" }
+  },
+  {
+    "title": "SMA Negeri 7 Medan",
+    "heading": { "id": "Ilmu Pengetahuan Alam (IPA)", "en": "Science (IPA)" },
+    "place": "Kota Medan",
+    "period": { "id": "2022 - 2025", "en": "2022 - 2025" }
+  }
+]

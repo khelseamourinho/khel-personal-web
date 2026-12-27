@@ -123,15 +123,15 @@ Ask the Owner for these items when the matching stage needs them. Do not invent 
     - Review with the Owner's real photo and text if available, update `docs/PROGRESS.md`, stop and ask for review
     - _Requirements: 18.1, 18.2, 18.3, 18.4_
 
-- [ ] 5. Stage 5: About section
-  - [~] 5.1 Create the `TimelineGroup` component for Experience, Organization, and Education entries
+- [x] 5. Stage 5: About section
+  - [x] 5.1 Create the `TimelineGroup` component for Experience, Organization, and Education entries
     - _Requirements: 5.1, 5.4, 5.5_
-  - [~] 5.2 Create the `About` section layout
+  - [x] 5.2 Create the `About` section layout
     - Desktop: Experience on top left, Organization below it, Education on the right
     - Mobile: Experience, Organization, Education stacked
     - Hide groups and the section when the Data Files are empty
     - _Requirements: 2.1, 2.2, 5.2, 5.3_
-  - [~] 5.3 Checkpoint: finish Stage 5
+  - [x] 5.3 Checkpoint: finish Stage 5
     - Review with sample or real data, update `docs/PROGRESS.md`, stop and ask for review
     - _Requirements: 18.1, 18.2, 18.3, 18.4_
 

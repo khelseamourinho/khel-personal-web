@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "title": "Himpunan Mahasiswa Informatika",
+    "heading": { "id": "Departemen Internal | Anggota", "en": "Internal Department | Member" },
+    "place": "Universitas Sultan Ageng Tirtayasa",
+    "period": { "id": "2026", "en": "2026" }
+  }
+]

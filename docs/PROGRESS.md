@@ -11,7 +11,7 @@ Project context: `.kiro/steering/project-context.md`
 | 2 | Data models and core helpers | Done | Types, i18n, media URL, gallery, visibility, prefs helpers, and placeholder JSON data. `npm test` (16 tests), `npm run build`, and `npx astro check` (0 errors) pass. |
 | 3 | Base layout, navbar, toggles, and footer | Done | BaseLayout, Navbar, Toggles, Footer wired into `index.astro` with a placeholder `#home` section. Checked at 360/430/768/1280px in dark and light: no horizontal scroll, navbar one row (57px), language and theme persist after reload. `npm test` (16), `npm run build`, `npx astro check` (0 errors) pass. |
 | 4 | Home section | Done | `Home.astro` wired into `index.astro` (photo with edge glow, role line, short bio, CV button). Checked at 360px and 1280px in dark and light: no horizontal scroll (scrollWidth equals clientWidth). `npm test` (16), `npm run build`, `npx astro check` (0 errors) pass. Open issues below. |
-| 5 | About section | Not started | |
+| 5 | About section | Done | `About.astro` and `TimelineGroup.astro` wired into `index.astro`. Two columns on md and up: Experience (left, includes Organization entries) and Education (right); stacked on mobile. Checked at 1280 (dark) and 360 (light): no horizontal scroll. `npm test` (16), build, `astro check` (0 errors) pass. Data is the Owner's temporary content. |
 | 6 | CV preview page | Not started | |
 | 7 | Skills section | Not started | |
 | 8 | Portfolio galleries | Not started | |
@@ -66,9 +66,21 @@ Project context: `.kiro/steering/project-context.md`
 - A `:focus-visible` rule for the CV button was added in `Home.astro`; checks were re-run after it.
 - Hero rework (Owner feedback: bigger photo, bigger text, text next to photo, dark main theme): section is `min-h-[calc(100svh-var(--navbar-height))]`. Photo width: `min(88vw, 60svh)` on mobile, `min(62svh, 38vw)` at md, `min(78svh, 48vw)` at lg (about 614 px at 1280x800, 842 px at 1920x1080). Name is `text-5xl` up to `lg:text-7xl`, role `text-xl` to `lg:text-3xl`, bio `text-lg` to `lg:text-xl`. Text columns overlap the photo box by 40 to 64 px (the photo has transparent margins). `main` in `index.astro` widened from `max-w-5xl` to `max-w-[90rem]` so the large name fits at 1920; the navbar stays at `max-w-5xl`. Dark is confirmed as default (no stored value gives `data-theme=dark`). Checked at 360, 768, 1280, 1920 in dark and light: no horizontal scroll. Tests (16), build, and `astro check` pass.
 
+## Stage 5 files created
+
+`src/components/About.astro`, `src/components/TimelineGroup.astro`, edits to `src/pages/index.astro`, `src/lib/types.ts`, `src/data/experience.json`, `src/data/education.json`.
+
+## Decision changes in Stage 5
+
+- Owner change: Organization is merged into Experience. The About section has two columns: Experience (left) and Education (right). `organization.json` still exists and is optional; its entries are appended to the Experience column.
+- `TimelineEntry` now has separate fields per line: `title` (top, bold), `heading` (Localized, large bold), `place`, `tag` (Localized badge), `period` (Localized, badge at the right of the top line), `text` (Localized, last line). All except `title` are optional and hidden when empty.
+- Education data: Universitas Sultan Ageng Tirtayasa (GPA is part of the heading) and SMA Negeri 7 Medan. Logos before the title are planned later as an optional `logo` field once the Owner supplies files.
+- Design follows the Owner's reference (numbered dots on a vertical line, period badge, tag badge) in the site theme. No hover or active-item highlighting.
+- Requirements 5.x and design.md still mention a separate Organization group; update them if the Owner wants the spec to match.
+
 ## Next stage
 
-Stage 5: About section. Do not start until the Owner asks ("lanjutkan"). Needs from the Owner: experience, organization, and education entries. For each: title, place, period, and a short description (Indonesian first, English later).
+Stage 6: CV preview page. Do not start until the Owner asks ("lanjutkan"). Needs from the Owner: CV PDF and one WebP image per CV page.
 
 ## Working rule
 

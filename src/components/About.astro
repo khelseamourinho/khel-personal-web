@@ -1,0 +1,24 @@
+---
+import TimelineGroup from './TimelineGroup.astro';
+import experience from '../data/experience.json';
+import organization from '../data/organization.json';
+import education from '../data/education.json';
+import type { TimelineEntry } from '../lib/types';
+
+// Organization entries are shown in the Experience column.
+const experienceEntries = [...experience, ...organization] as TimelineEntry[];
+const educationEntries = education as TimelineEntry[];
+const show = experienceEntries.length > 0 || educationEntries.length > 0;
+---
+
+{
+  show && (
+    <section id="about" class="py-16 md:py-24">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">About</h2>
+      <div class="mt-10 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-10 lg:gap-20">
+        <TimelineGroup title="Experience" entries={experienceEntries} />
+        <TimelineGroup title="Education" entries={educationEntries} />
+      </div>
+    </section>
+  )
+}

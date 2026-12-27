@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Toggles from '../components/Toggles.astro';
 import Home from '../components/Home.astro';
+import About from '../components/About.astro';
 import Footer from '../components/Footer.astro';
 ---
 <BaseLayout>
@@ -11,6 +12,7 @@ import Footer from '../components/Footer.astro';
   </Navbar>
   <main class="mx-auto max-w-[90rem] px-4">
     <Home />
+    <About />
   </main>
   <Footer slot="footer" />
 </BaseLayout>
