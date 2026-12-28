@@ -1,0 +1,190 @@
+---
+import cv from '../data/cv.json';
+import { getCdnBaseUrl } from '../lib/env';
+import { mediaUrl } from '../lib/media';
+
+const cdn = getCdnBaseUrl();
+// A path with a leading "/" is a local file in public/; otherwise it is joined to the CDN Base URL.
+const resolve = (path: string) => (path.startsWith('/') ? path : mediaUrl(cdn, path));
+
+const pdfUrl = cv.pdf ? resolve(cv.pdf) : '';
+const pages = cv.pages ?? [];
+---
+<dialog id="cv-modal" class="cv-modal" aria-labelledby="cv-modal-title">
+  <div class="cv-panel">
+    <header class="cv-header">
+      <h2 id="cv-modal-title" class="cv-title">CV</h2>
+      {
+        pdfUrl && (
+          <a href={pdfUrl} download="CV-Khelsea-Mourinho-Sihotang.pdf" class="cv-btn cv-btn-solid">
+            Download
+          </a>
+        )
+      }
+      <button type="button" class="cv-btn cv-btn-outline cv-close" data-cv-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="cv-body" tabindex="-1" data-cv-body>
+      {
+        pages.length === 0 ? (
+          <p class="cv-empty">CV is not available yet.</p>
+        ) : (
+          <ol class="cv-pages">
+            {pages.map((page, i) => (
+              <li>
+                <img
+                  data-src={resolve(page.image)}
+                  width={page.width}
+                  height={page.height}
+                  alt={`CV Khelsea Mourinho Sihotang, page ${i + 1} of ${pages.length}`}
+                  decoding="async"
+                  class="cv-img"
+                />
+              </li>
+            ))}
+          </ol>
+        )
+      }
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .cv-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    overflow: hidden;
+  }
+  .cv-modal:not([open]) {
+    display: none;
+  }
+  .cv-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .cv-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+  .cv-title {
+    margin-right: auto;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .cv-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem 0.75rem;
+    outline: none;
+  }
+  .cv-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0 auto;
+    max-width: 48rem;
+    list-style: none;
+    padding: 0;
+  }
+  .cv-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    background: var(--color-surface);
+  }
+  .cv-empty {
+    text-align: center;
+    color: var(--color-muted);
+  }
+  .cv-btn {
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
+  }
+  .cv-close {
+    padding: 0;
+    background: transparent;
+  }
+  .cv-btn-solid {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .cv-btn-outline {
+    color: var(--color-accent);
+  }
+  .cv-btn:hover {
+    opacity: 0.9;
+  }
+  .cv-btn:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('cv-modal') as HTMLDialogElement | null;
+  if (dialog) {
+    const body = dialog.querySelector<HTMLElement>('[data-cv-body]');
+    let opener: HTMLElement | null = null;
+
+    const open = (trigger: HTMLElement) => {
+      if (dialog.open) return;
+      opener = trigger;
+      // Load images only now.
+      dialog.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((img) => {
+        if (!img.getAttribute('src')) img.setAttribute('src', img.dataset.src ?? '');
+      });
+      document.documentElement.style.overflow = 'hidden';
+      dialog.showModal();
+      body?.focus();
+    };
+
+    const close = () => {
+      dialog.close();
+    };
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      opener?.focus();
+    });
+
+    // Only the X button closes the modal: block Esc (cancel and keydown).
+    dialog.addEventListener('cancel', (e) => e.preventDefault());
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') e.preventDefault();
+    });
+
+    dialog.querySelector('[data-cv-close]')?.addEventListener('click', close);
+    document.querySelectorAll<HTMLElement>('[data-cv-open]').forEach((btn) => {
+      btn.addEventListener('click', () => open(btn));
+    });
+  }
+</script>

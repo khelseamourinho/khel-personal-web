@@ -14,12 +14,12 @@ import profile from '../data/profile.json';
     </div>
     <div class="min-w-0 md:col-start-3 md:row-start-1 md:self-center md:-ml-10 lg:-ml-16 relative z-10">
       <p class="mx-auto max-w-prose text-lg text-muted md:mx-0 lg:text-xl"><LocalText text={profile.bio} /></p>
-      <a
-        href="/cv"
-        target="_blank"
-        rel="noopener"
-        class="cv-button mt-6 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-accent px-6 py-3 text-lg font-medium text-bg transition-opacity hover:opacity-90"
-      >Preview/Download CV</a>
+      <button
+        type="button"
+        data-cv-open
+        aria-haspopup="dialog"
+        class="cv-button mt-6 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg bg-accent px-6 py-3 text-lg font-medium text-bg transition-opacity hover:opacity-90"
+      >Preview/Download CV</button>
     </div>
     <div class="photo-wrap order-first mx-auto md:order-none md:col-start-2 md:row-start-1">
       <img
