@@ -135,12 +135,12 @@ Ask the Owner for these items when the matching stage needs them. Do not invent 
     - Review with sample or real data, update `docs/PROGRESS.md`, stop and ask for review
     - _Requirements: 18.1, 18.2, 18.3, 18.4_
 
-- [ ] 6. Stage 6: CV preview page
-  - [~] 6.1 Create `pages/cv.astro`
+- [x] 6. Stage 6: CV preview page
+  - [x] 6.1 Create `pages/cv.astro`
     - Same theme as the site, Download and Back buttons at the top, all CV page images in order
     - First image loaded immediately, remaining images lazy, one CV for both languages
     - _Requirements: 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9_
-  - [~] 6.2 Checkpoint: finish Stage 6
+  - [x] 6.2 Checkpoint: finish Stage 6
     - Note in `docs/PROGRESS.md` that the PDF must be uploaded to R2 with `Content-Disposition: attachment`
     - Update `docs/PROGRESS.md`, stop and ask for review
     - _Requirements: 18.1, 18.2, 18.3, 18.4_

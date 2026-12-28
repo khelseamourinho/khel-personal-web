@@ -1,4 +1,6 @@
 {
-  "pdf": "",
-  "pages": []
+  "pdf": "cv/cv2026.pdf",
+  "pages": [
+    { "image": "cv/cv-page-1.webp", "width": 906, "height": 1280 }
+  ]
 }

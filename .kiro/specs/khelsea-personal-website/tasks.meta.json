@@ -387,6 +387,16 @@
         "executionId": "2b51f1fd-a53f-49ff-aab4-fef51b442243",
         "chatSessionId": "sess_77fd5fb8-be91-4381-8d8c-b97f4971e86c",
         "timestamp": 1798361213622
+      },
+      {
+        "executionId": "7f044ebc-b02b-4b7e-9416-e06c76c05de6",
+        "chatSessionId": "sess_3158b55e-db62-4d2a-a132-37cf7dfd5400",
+        "timestamp": 1798435190401
+      },
+      {
+        "executionId": "7f044ebc-b02b-4b7e-9416-e06c76c05de6",
+        "chatSessionId": "sess_3158b55e-db62-4d2a-a132-37cf7dfd5400",
+        "timestamp": 1798435329224
       }
     ],
     "6.2 Checkpoint: finish Stage 6": [
@@ -394,6 +404,11 @@
         "executionId": "2b51f1fd-a53f-49ff-aab4-fef51b442243",
         "chatSessionId": "sess_77fd5fb8-be91-4381-8d8c-b97f4971e86c",
         "timestamp": 1798361213651
+      },
+      {
+        "executionId": "7f044ebc-b02b-4b7e-9416-e06c76c05de6",
+        "chatSessionId": "sess_3158b55e-db62-4d2a-a132-37cf7dfd5400",
+        "timestamp": 1798435332540
       }
     ],
     "7.1 Create the `Skills` section": [
@@ -541,6 +556,13 @@
         "executionId": "e63263fe-3e43-4d05-86c2-4340c83b4588",
         "chatSessionId": "sess_417489c4-49e1-4413-b5ee-bdb32c00f051",
         "timestamp": 1798371273928
+      }
+    ],
+    "6. Stage 6: CV preview page": [
+      {
+        "executionId": "7f044ebc-b02b-4b7e-9416-e06c76c05de6",
+        "chatSessionId": "sess_3158b55e-db62-4d2a-a132-37cf7dfd5400",
+        "timestamp": 1798435332581
       }
     ]
   }

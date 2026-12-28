@@ -12,7 +12,7 @@ Project context: `.kiro/steering/project-context.md`
 | 3 | Base layout, navbar, toggles, and footer | Done | BaseLayout, Navbar, Toggles, Footer wired into `index.astro` with a placeholder `#home` section. Checked at 360/430/768/1280px in dark and light: no horizontal scroll, navbar one row (57px), language and theme persist after reload. `npm test` (16), `npm run build`, `npx astro check` (0 errors) pass. |
 | 4 | Home section | Done | `Home.astro` wired into `index.astro` (photo with edge glow, role line, short bio, CV button). Checked at 360px and 1280px in dark and light: no horizontal scroll (scrollWidth equals clientWidth). `npm test` (16), `npm run build`, `npx astro check` (0 errors) pass. Open issues below. |
 | 5 | About section | Done | `About.astro` and `TimelineGroup.astro` wired into `index.astro`. Two columns on md and up: Experience (left, includes Organization entries) and Education (right); stacked on mobile. Checked at 1280 (dark) and 360 (light): no horizontal scroll. `npm test` (16), build, `astro check` (0 errors) pass. Data is the Owner's temporary content. |
-| 6 | CV preview page | Not started | |
+| 6 | CV preview page | Done | `/cv` built with PLACEHOLDER files (2 pages + PDF); the Owner's real CV is still needed. Checked at 360 and 1280px in dark and light: no horizontal scroll, first image eager and the second lazy, Home CV button opens `/cv` in a new tab. `npm test` (16), build, `astro check` (0 errors) pass. |
 | 7 | Skills section | Not started | |
 | 8 | Portfolio galleries | Not started | |
 | 9 | Contact section | Not started | |
@@ -53,7 +53,7 @@ Project context: `.kiro/steering/project-context.md`
 ## OPEN ISSUES (Owner action needed)
 
 - **Home photo is now transparent but low resolution.** `public/photo/home.webp` is 320x320 with alpha (all four corners alpha 0, center 255). At hero size (about 600 to 840 px wide) it is upscaled 2 to 2.6x and looks soft. A 960x960 transparent export would fix it; then update `width`/`height` in `Home.astro`. There is also a tiny stray semi-transparent speck in the empty area upper-left of the figure (visible as a dot next to the greeting); erase it when re-exporting.
-- **`/cv` link is dead** until Stage 6 (CV preview page) is built.
+- **CV files are now real (resolved).** `cv.json` uses `cv/cv2026.pdf` and `cv/cv-page-1.webp` (906x1280) from the CDN; `public/cv-placeholder/` was removed. Old note: CV files were placeholders. `src/data/cv.json` points to `public/cv-placeholder/` (a 2-page PLACEHOLDER WebP set and a one-page placeholder PDF). Owner must supply the real PDF and one WebP per page, upload them to R2, update `cv.json` (paths without a leading `/`, e.g. `cv/cv.pdf`, `cv/page-1.webp`, with real `width`/`height`), and delete `public/cv-placeholder/`.
 
 ## Stage 4 files created
 
@@ -78,9 +78,20 @@ Project context: `.kiro/steering/project-context.md`
 - Design follows the Owner's reference (numbered dots on a vertical line, period badge, tag badge) in the site theme. No hover or active-item highlighting.
 - Requirements 5.x and design.md still mention a separate Organization group; update them if the Owner wants the spec to match.
 
+## Stage 6 files created
+
+`src/pages/cv.astro`, `public/cv-placeholder/{page-1.webp,page-2.webp,cv-placeholder.pdf}`, and an edit to `src/data/cv.json`.
+
+## Decision changes in Stage 6
+
+- `cv.astro` uses `BaseLayout`, a sticky top bar with Back (to `/`), Download, and the language/theme toggles, then all page images in order (first eager with high fetch priority, the rest lazy). It shows "CV is not available yet." when `pages` is empty, and hides Download when `pdf` is empty.
+- Path rule in `cv.astro`: a path with a leading `/` is a local file in `public/` (used only for the placeholders); a path without one is joined to the CDN Base URL with `mediaUrl`.
+- The real PDF must be uploaded to R2 with `Content-Disposition: attachment`, because the `download` attribute is ignored for a different origin (`cdn.khelsea.my.id`). Without that header the PDF opens in the tab.
+- The Home CV button already pointed to `/cv` with `target="_blank"`; it now resolves to a working page.
+
 ## Next stage
 
-Stage 6: CV preview page. Do not start until the Owner asks ("lanjutkan"). Needs from the Owner: CV PDF and one WebP image per CV page.
+Stage 7: Skills section. Do not start until the Owner asks ("lanjutkan"). Needs from the Owner: skill list and an SVG logo for each skill.
 
 ## Working rule
 

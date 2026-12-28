@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Toggles from '../components/Toggles.astro';
+import Footer from '../components/Footer.astro';
+import cv from '../data/cv.json';
+import { getCdnBaseUrl } from '../lib/env';
+import { mediaUrl } from '../lib/media';
+
+const cdn = getCdnBaseUrl();
+// Real files: a path without a leading "/" (e.g. "cv/cv.pdf") is served from the CDN Base URL.
+// A path with a leading "/" is a local file in public/; otherwise it is joined to the CDN Base URL.
+const resolve = (path: string) => (path.startsWith('/') ? path : mediaUrl(cdn, path));
+
+const pdfUrl = cv.pdf ? resolve(cv.pdf) : '';
+const pages = cv.pages ?? [];
+---
+<BaseLayout title="CV | Khelsea Mourinho Sihotang" description="CV of Khelsea Mourinho Sihotang.">
+  <header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
+    <div class="mx-auto flex h-[var(--navbar-height)] max-w-3xl items-center gap-2 px-3 sm:px-4">
+      <a href="/" class="cv-btn cv-btn-outline">Back</a>
+      {
+        pdfUrl && (
+          <a href={pdfUrl} download="CV-Khelsea-Mourinho-Sihotang.pdf" class="cv-btn cv-btn-solid">
+            Download
+          </a>
+        )
+      }
+      <div class="ml-auto"><Toggles /></div>
+    </div>
+  </header>
+  <main class="mx-auto max-w-3xl px-3 py-6 sm:px-4">
+    {
+      pages.length === 0 ? (
+        <p class="text-center text-muted">CV is not available yet.</p>
+      ) : (
+        <ol class="flex flex-col gap-4">
+          {pages.map((page, i) => (
+            <li>
+              <img
+                src={resolve(page.image)}
+                width={page.width}
+                height={page.height}
+                alt={`CV Khelsea Mourinho Sihotang, page ${i + 1} of ${pages.length}`}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                decoding="async"
+                class="block h-auto w-full rounded-md border border-border bg-surface"
+              />
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </main>
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .cv-btn {
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border: 1px solid var(--color-accent);
+  }
+  .cv-btn-solid {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .cv-btn-outline {
+    color: var(--color-accent);
+  }
+  .cv-btn:hover {
+    opacity: 0.9;
+  }
+  .cv-btn:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+  }
+</style>
