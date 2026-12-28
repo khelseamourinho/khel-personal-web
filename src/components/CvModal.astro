@@ -15,39 +15,63 @@ const pages = cv.pages ?? [];
     <header class="cv-header">
       <h2 id="cv-modal-title" class="cv-title">CV</h2>
       {
+        pages.length > 0 && (
+          <div class="cv-zoom" role="group" aria-label="Zoom">
+            <button type="button" class="cv-btn cv-btn-outline cv-icon" data-cv-zoom-out aria-label="Zoom out" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.3-4.3M8 11h6"></path>
+              </svg>
+            </button>
+            <button type="button" class="cv-btn cv-btn-outline cv-icon cv-level" data-cv-zoom-reset aria-label="Reset zoom to 100%" data-cv-level>
+              100%
+            </button>
+            <button type="button" class="cv-btn cv-btn-outline cv-icon" data-cv-zoom-in aria-label="Zoom in">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.3-4.3M8 11h6M11 8v6"></path>
+              </svg>
+            </button>
+          </div>
+        )
+      }
+      {
         pdfUrl && (
-          <a href={pdfUrl} download="CV-Khelsea-Mourinho-Sihotang.pdf" class="cv-btn cv-btn-solid">
-            Download
+          <a href={pdfUrl} download="CV-Khelsea-Mourinho-Sihotang.pdf" class="cv-btn cv-btn-solid cv-download">
+            Download CV (PDF)
           </a>
         )
       }
-      <button type="button" class="cv-btn cv-btn-outline cv-close" data-cv-close aria-label="Close">
+      <button type="button" class="cv-btn cv-btn-outline cv-icon cv-close" data-cv-close aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18"></path>
         </svg>
       </button>
     </header>
-    <div class="cv-body" tabindex="-1" data-cv-body>
-      {
-        pages.length === 0 ? (
-          <p class="cv-empty">CV is not available yet.</p>
-        ) : (
-          <ol class="cv-pages">
-            {pages.map((page, i) => (
-              <li>
-                <img
-                  data-src={resolve(page.image)}
-                  width={page.width}
-                  height={page.height}
-                  alt={`CV Khelsea Mourinho Sihotang, page ${i + 1} of ${pages.length}`}
-                  decoding="async"
-                  class="cv-img"
-                />
-              </li>
-            ))}
-          </ol>
-        )
-      }
+    <div class="cv-body-wrap">
+      <div class="cv-body" tabindex="-1" data-cv-body>
+        {
+          pages.length === 0 ? (
+            <p class="cv-empty">CV is not available yet.</p>
+          ) : (
+            <ol class="cv-pages" data-cv-pages>
+              {pages.map((page, i) => (
+                <li>
+                  <img
+                    data-src={resolve(page.image)}
+                    width={page.width}
+                    height={page.height}
+                    alt={`CV Khelsea Mourinho Sihotang, page ${i + 1} of ${pages.length}`}
+                    decoding="async"
+                    class="cv-img"
+                  />
+                </li>
+              ))}
+            </ol>
+          )
+        }
+      </div>
+      <div class="cv-fade" data-cv-fade aria-hidden="true"><span>Scroll to see more</span></div>
     </div>
   </div>
 </dialog>
@@ -57,16 +81,16 @@ const pages = cv.pages ?? [];
     position: fixed;
     inset: 0;
     margin: auto;
-    width: min(92vw, 48rem);
+    width: min(calc(100vw - 24px), 56rem);
     max-width: none;
     height: auto;
     max-height: 88svh;
     padding: 0;
-    border: 1px solid var(--color-border);
+    border: 2px solid color-mix(in srgb, var(--color-accent) 60%, var(--color-border));
     border-radius: 1rem;
     background: var(--color-bg);
     color: var(--color-text);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
     overflow: hidden;
   }
   .cv-modal:not([open]) {
@@ -121,32 +145,110 @@ const pages = cv.pages ?? [];
   .cv-header {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    gap: 0.25rem;
+    padding: 0.5rem;
     border-bottom: 1px solid var(--color-border);
     background: var(--color-bg);
   }
+  .cv-header > * {
+    flex-shrink: 0;
+  }
   .cv-title {
     margin-right: auto;
+    padding-left: 0.5rem;
     font-size: 1.125rem;
     font-weight: 700;
+  }
+  .cv-zoom {
+    display: flex;
+    gap: 0.25rem;
+    margin-left: auto;
+  }
+  .cv-title ~ .cv-zoom {
+    margin-left: 0;
+  }
+  @media (max-width: 30rem) {
+    .cv-title {
+      display: none;
+    }
+    .cv-zoom {
+      margin-right: auto;
+    }
+  }
+  .cv-body-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
   }
   .cv-body {
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 1rem 0.75rem;
+    overflow: auto;
+    padding: 0.75rem 0.5rem;
     outline: none;
+    scrollbar-gutter: stable;
+  }
+  @media (min-width: 40rem) {
+    .cv-body {
+      padding: 1rem;
+    }
+  }
+  /* Visible scrollbar: Chromium/Safari first, Firefox as fallback. */
+  .cv-body::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  .cv-body::-webkit-scrollbar-track {
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-border);
+  }
+  .cv-body::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-accent) 70%, var(--color-muted));
+    border: 2px solid var(--color-surface);
+    border-radius: 999px;
+  }
+  .cv-body::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .cv-body {
+      scrollbar-width: auto;
+      scrollbar-color: var(--color-accent) var(--color-surface);
+    }
+  }
+  .cv-fade {
+    position: absolute;
+    left: 0;
+    right: 12px;
+    bottom: 0;
+    height: 3.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0.375rem;
+    background: linear-gradient(to bottom, transparent, var(--color-bg));
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .cv-fade.hidden {
+    opacity: 0;
   }
   .cv-pages {
     display: flex;
     flex-direction: column;
     gap: 1rem;
     margin: 0 auto;
-    max-width: 48rem;
+    width: var(--cv-zoom-width, 100%);
+    max-width: none;
     list-style: none;
     padding: 0;
+  }
+  .cv-pages > li {
+    min-width: 0;
   }
   .cv-img {
     display: block;
@@ -167,15 +269,34 @@ const pages = cv.pages ?? [];
     align-items: center;
     justify-content: center;
     border-radius: 0.5rem;
-    padding: 0 1rem;
+    padding: 0 0.75rem;
     font-size: 0.9375rem;
+    white-space: nowrap;
     font-weight: 600;
     border: 1px solid var(--color-accent);
     cursor: pointer;
   }
-  .cv-close {
+  .cv-icon {
     padding: 0;
     background: transparent;
+  }
+  .cv-level {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .cv-download {
+    padding: 0 0.375rem;
+    font-size: 0.75rem;
+  }
+  @media (min-width: 30rem) {
+    .cv-download {
+      padding: 0 1rem;
+      font-size: 0.9375rem;
+    }
+  }
+  .cv-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
   .cv-btn-solid {
     background: var(--color-accent);
@@ -184,8 +305,13 @@ const pages = cv.pages ?? [];
   .cv-btn-outline {
     color: var(--color-accent);
   }
-  .cv-btn:hover {
+  .cv-btn:hover:not(:disabled) {
     opacity: 0.9;
+  }
+  .cv-btn-outline:hover:not(:disabled) {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    opacity: 1;
   }
   .cv-btn:focus-visible {
     outline: 3px solid var(--color-text);
@@ -197,6 +323,58 @@ const pages = cv.pages ?? [];
   const dialog = document.getElementById('cv-modal') as HTMLDialogElement | null;
   if (dialog) {
     const body = dialog.querySelector<HTMLElement>('[data-cv-body]');
+    const pagesEl = dialog.querySelector<HTMLElement>('[data-cv-pages]');
+    const fade = dialog.querySelector<HTMLElement>('[data-cv-fade]');
+    const levelEl = dialog.querySelector<HTMLElement>('[data-cv-level]');
+    const zoomInBtn = dialog.querySelector<HTMLButtonElement>('[data-cv-zoom-in]');
+    const zoomOutBtn = dialog.querySelector<HTMLButtonElement>('[data-cv-zoom-out]');
+    const MIN = 1;
+    const MAX = 3;
+    const STEP = 0.25;
+    let zoom = 1;
+
+    const updateFade = () => {
+      if (!body || !fade) return;
+      const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 8;
+      fade.classList.toggle('hidden', atBottom);
+    };
+
+    const setZoom = (next: number) => {
+      next = Math.min(MAX, Math.max(MIN, Math.round(next * 100) / 100));
+      if (!body || !pagesEl || next === zoom) return;
+      // Keep the visual center of the viewport stable.
+      const cx = (body.scrollLeft + body.clientWidth / 2) / body.scrollWidth;
+      const cy = (body.scrollTop + body.clientHeight / 2) / body.scrollHeight;
+      zoom = next;
+      pagesEl.style.setProperty('--cv-zoom-width', `${zoom * 100}%`);
+      body.scrollLeft = cx * body.scrollWidth - body.clientWidth / 2;
+      body.scrollTop = cy * body.scrollHeight - body.clientHeight / 2;
+      if (levelEl) levelEl.textContent = `${Math.round(zoom * 100)}%`;
+      if (zoomOutBtn) zoomOutBtn.disabled = zoom <= MIN;
+      if (zoomInBtn) zoomInBtn.disabled = zoom >= MAX;
+      updateFade();
+    };
+
+    body?.addEventListener('scroll', updateFade, { passive: true });
+    zoomInBtn?.addEventListener('click', () => setZoom(zoom + STEP));
+    zoomOutBtn?.addEventListener('click', () => setZoom(zoom - STEP));
+    dialog.querySelector('[data-cv-zoom-reset]')?.addEventListener('click', () => setZoom(1));
+
+    // Ctrl/Cmd + wheel (also trackpad pinch) zooms; plain wheel keeps scrolling.
+    let wheelAcc = 0;
+    dialog.addEventListener(
+      'wheel',
+      (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        wheelAcc += e.deltaY;
+        if (Math.abs(wheelAcc) >= 30) {
+          setZoom(zoom + (wheelAcc < 0 ? STEP : -STEP));
+          wheelAcc = 0;
+        }
+      },
+      { passive: false },
+    );
     let opener: HTMLElement | null = null;
 
     const open = (trigger: HTMLElement) => {
@@ -207,9 +385,15 @@ const pages = cv.pages ?? [];
       dialog.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((img) => {
         if (!img.getAttribute('src')) img.setAttribute('src', img.dataset.src ?? '');
       });
+      setZoom(1);
+      if (body) {
+        body.scrollTop = 0;
+        body.scrollLeft = 0;
+      }
       document.documentElement.style.overflow = 'hidden';
       dialog.showModal();
-      body?.focus();
+      body?.focus({ preventScroll: true });
+      updateFade();
     };
 
     const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -238,10 +422,21 @@ const pages = cv.pages ?? [];
 
     dialog.addEventListener('close', () => {
       document.documentElement.style.overflow = '';
+      setZoom(1);
       opener?.focus();
     });
 
-    // Only the X button closes the modal: block Esc (cancel and keydown).
+    // Close by X button or by clicking the backdrop. Esc stays blocked (cancel and keydown).
+    // The dialog has no padding, so a pointer target of the dialog itself means the backdrop.
+    // Both pointerdown and click must land on the backdrop, so a drag that ends outside does not close.
+    let downOnBackdrop = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      downOnBackdrop = e.target === dialog;
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog && downOnBackdrop) close();
+      downOnBackdrop = false;
+    });
     dialog.addEventListener('cancel', (e) => e.preventDefault());
     dialog.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') e.preventDefault();

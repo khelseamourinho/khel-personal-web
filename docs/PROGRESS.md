@@ -85,13 +85,20 @@ Project context: `.kiro/steering/project-context.md`
 ## Decision changes in Stage 6
 
 - Owner change: the `/cv` page is gone. The Home CV button is a `<button data-cv-open>` that opens a centered pop-up `<dialog>` card (width min(92vw, 48rem), max height 88svh, backdrop blur 8px, 200 ms fade+scale; reduced motion: no animation). Checked at 360, 768, 1280 in dark and light, with and without reduced motion: no horizontal scroll, card keeps a gap from the edges, repeated open/close is safe. It (`CvModal.astro`, Vanilla JS, no library) with a header (title, Download, X) and a scrollable image area.
-- The modal closes only with the X button. Esc is blocked (`cancel` and `keydown` are prevented), there is no outside-click close, and Back is not handled.
+- The modal closes with the X button or a click on the backdrop (see Revision below). Esc is blocked (`cancel` and `keydown` are prevented) and Back is not handled.
 - CV page images get their `src` only when the modal first opens. Focus moves to the modal body on open and returns to the Preview button on close. Page scroll is locked while open. Buttons are at least 44px.
 - The modal shows "CV is not available yet." when `pages` is empty and hides Download when `pdf` is empty.
 - Path rule: a path with a leading `/` is a local file in `public/`; otherwise it is joined to the CDN Base URL with `mediaUrl`.
 - The real PDF must be served with `Content-Disposition: attachment`, because the `download` attribute is ignored for a different origin. Without that header the PDF opens in the tab.
 - Checked with Playwright at 360 and 1280 in dark and light: no horizontal scroll, images load on open, Download href points to the CDN PDF, Esc does not close, X closes, focus returns, scroll lock is released. `npm test` (16), build (only `/index.html`), and `astro check` (0 errors) pass.
 
+- Revision 6.1 (Owner feedback), all in `src/components/CvModal.astro`, Vanilla JS:
+  - Clicking the blurred backdrop now closes the modal with the same closing animation as X. This replaces the earlier "X only" decision. Both pointerdown and click must hit the backdrop, so clicks inside the card and drags that end outside do not close it. Esc is still blocked.
+  - X button turns accent-colored on hover. Download label is now "Download CV (PDF)"; the "CV" title is hidden under 30rem so the header stays on one row at 360px.
+  - Card is `min(100vw - 24px, 56rem)` (12px side margin on phones), with a 2px border mixed from accent and border colors and a softer shadow.
+  - Visible scrollbar: 12px with a surface track and accent thumb (`::-webkit-scrollbar`; `scrollbar-color` only as a Firefox fallback, because it would disable the webkit styling in Chromium). A bottom fade with "Scroll to see more" hides at the bottom of the scroll area.
+  - Zoom: Zoom out / percent (click resets to 100%) / Zoom in buttons, 44px targets, 100% to 300% in 25% steps. Pages widen and the body scrolls on both axes; the view center is kept. Ctrl/Cmd + wheel (and trackpad pinch) zooms with preventDefault; plain wheel still scrolls. Zoom resets on open and close. Minus is disabled at 100%, plus at 300%.
+  - Checked with Playwright at 360, 768, 1280 in dark and light: header on one row, X hover color, backdrop close, card click and drag-out do not close, button and Ctrl+wheel zoom, reset on reopen, 12px scrollbar, no page horizontal scroll, focus returns to Preview. `npm test` (16), build, and `astro check` pass.
 ## Next stage
 
 Stage 7: Skills section. Do not start until the Owner asks ("lanjutkan"). Needs from the Owner: skill list and an SVG logo for each skill.
