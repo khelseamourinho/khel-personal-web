@@ -81,16 +81,16 @@ const pages = cv.pages ?? [];
     position: fixed;
     inset: 0;
     margin: auto;
-    width: min(calc(100vw - 24px), 56rem);
+    width: min(calc(100vw - 24px), 38rem);
     max-width: none;
     height: auto;
-    max-height: 88svh;
+    max-height: 85svh;
     padding: 0;
-    border: 2px solid color-mix(in srgb, var(--color-accent) 60%, var(--color-border));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--color-border));
     border-radius: 1rem;
     background: var(--color-bg);
     color: var(--color-text);
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
     overflow: hidden;
   }
   .cv-modal:not([open]) {
@@ -140,7 +140,7 @@ const pages = cv.pages ?? [];
   .cv-panel {
     display: flex;
     flex-direction: column;
-    max-height: 88svh;
+    max-height: 85svh;
   }
   .cv-header {
     display: flex;
