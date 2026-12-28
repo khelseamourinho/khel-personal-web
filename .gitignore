@@ -2,3 +2,7 @@ node_modules
 dist
 .astro
 .env
+
+# Local AI instructions and task files
+.kiro/
+docs/
