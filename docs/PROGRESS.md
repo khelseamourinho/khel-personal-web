@@ -12,7 +12,7 @@ Project context: `.kiro/steering/project-context.md`
 | 3 | Base layout, navbar, toggles, and footer | Done | BaseLayout, Navbar, Toggles, Footer wired into `index.astro` with a placeholder `#home` section. Checked at 360/430/768/1280px in dark and light: no horizontal scroll, navbar one row (57px), language and theme persist after reload. `npm test` (16), `npm run build`, `npx astro check` (0 errors) pass. |
 | 4 | Home section | Done | `Home.astro` wired into `index.astro` (photo with edge glow, role line, short bio, CV button). Checked at 360px and 1280px in dark and light: no horizontal scroll (scrollWidth equals clientWidth). `npm test` (16), `npm run build`, `npx astro check` (0 errors) pass. Open issues below. |
 | 5 | About section | Done | `About.astro` and `TimelineGroup.astro` wired into `index.astro`. Two columns on md and up: Experience (left, includes Organization entries) and Education (right); stacked on mobile. Checked at 1280 (dark) and 360 (light): no horizontal scroll. `npm test` (16), build, `astro check` (0 errors) pass. Data is the Owner's temporary content. |
-| 6 | CV preview modal | Done | The `/cv` page was replaced by a full-screen preview modal on Home (closes only with X). Real CV files from the CDN. Checked at 360 and 1280px in dark and light: no horizontal scroll. `npm test` (16), build, `astro check` (0 errors) pass. |
+| 6 | CV preview modal | Done | The `/cv` page was replaced by a centered pop-up card on Home (not full screen) with a blurred backdrop and a short fade/scale animation (off with reduced motion). Closes only with X. Real CV files from the CDN. Checked at 360 and 1280px in dark and light: no horizontal scroll. `npm test` (16), build, `astro check` (0 errors) pass. |
 | 7 | Skills section | Not started | |
 | 8 | Portfolio galleries | Not started | |
 | 9 | Contact section | Not started | |
@@ -84,7 +84,7 @@ Project context: `.kiro/steering/project-context.md`
 
 ## Decision changes in Stage 6
 
-- Owner change: the `/cv` page is gone. The Home CV button is a `<button data-cv-open>` that opens a full-screen `<dialog>` (`CvModal.astro`, Vanilla JS, no library) with a header (title, Download, X) and a scrollable image area.
+- Owner change: the `/cv` page is gone. The Home CV button is a `<button data-cv-open>` that opens a centered pop-up `<dialog>` card (width min(92vw, 48rem), max height 88svh, backdrop blur 8px, 200 ms fade+scale; reduced motion: no animation). Checked at 360, 768, 1280 in dark and light, with and without reduced motion: no horizontal scroll, card keeps a gap from the edges, repeated open/close is safe. It (`CvModal.astro`, Vanilla JS, no library) with a header (title, Download, X) and a scrollable image area.
 - The modal closes only with the X button. Esc is blocked (`cancel` and `keydown` are prevented), there is no outside-click close, and Back is not handled.
 - CV page images get their `src` only when the modal first opens. Focus moves to the modal body on open and returns to the Preview button on close. Page scroll is locked while open. Buttons are at least 44px.
 - The modal shows "CV is not available yet." when `pages` is empty and hides Download when `pdf` is empty.
