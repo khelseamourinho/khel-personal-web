@@ -37,10 +37,19 @@ export interface TimelineEntry {
   text?: Localized;
 }
 
-/** `icon` is a file in public/skills. */
+/** A paragraph (string) or a bullet list (string[]). */
+export type RichText = string | string[];
+
+export interface LocalizedRich {
+  id: RichText;
+  en: RichText;
+}
+
+/** A skill card. `image` is square (1:1); a leading "/" means public/, otherwise the CDN. */
 export interface Skill {
-  name: string;
-  icon: string;
+  title: string | Localized;
+  image?: string;
+  text?: LocalizedRich;
 }
 
 /** Used by projects, certificates, and awards. */

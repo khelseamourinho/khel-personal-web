@@ -1,0 +1,67 @@
+---
+import skillsData from '../data/skills.json';
+import LocalText from './LocalText.astro';
+import { getCdnBaseUrl } from '../lib/env';
+import { pickRich, pickTitle } from '../lib/i18n';
+import { skillImageUrl, validateSkills } from '../lib/skills';
+import type { Lang } from '../lib/types';
+
+const skills = validateSkills(skillsData);
+const cdn = getCdnBaseUrl();
+const langs: Lang[] = ['id', 'en'];
+
+const cards = skills.map((s) => ({
+  title: { id: pickTitle(s.title, 'id'), en: pickTitle(s.title, 'en') },
+  alt: pickTitle(s.title, 'en') || pickTitle(s.title, 'id'),
+  image: s.image ? skillImageUrl(s.image, cdn) : '',
+  text: s.text ? langs.map((l) => ({ lang: l, value: pickRich(s.text!, l) })) : [],
+}));
+---
+
+{
+  cards.length > 0 && (
+    <section id="skills" class="py-16 md:py-24">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">Skills</h2>
+      {/* Columns: change the grid-cols classes below (2 on phones, 6 from lg). */}
+      <ul class="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-6 lg:gap-4">
+        {cards.map((c) => (
+          <li class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface">
+            {c.image && (
+              <img
+                src={c.image}
+                alt={c.alt}
+                width="512"
+                height="512"
+                loading="lazy"
+                decoding="async"
+                class="aspect-square w-full bg-bg object-contain"
+              />
+            )}
+            <div class="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:p-4">
+              <h3 class="break-words text-base font-bold leading-snug sm:text-lg">
+                <LocalText text={c.title} />
+              </h3>
+              {c.text.map(({ lang, value }) =>
+                Array.isArray(value) ? (
+                  value.length > 0 && (
+                    <ul class="lt list-disc space-y-1 pl-4 text-xs text-muted sm:text-sm" data-l={lang}>
+                      {value.map((item) => (
+                        <li class="break-words">{item}</li>
+                      ))}
+                    </ul>
+                  )
+                ) : (
+                  value && (
+                    <p class="lt break-words text-xs text-muted sm:text-sm" data-l={lang}>
+                      {value}
+                    </p>
+                  )
+                ),
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

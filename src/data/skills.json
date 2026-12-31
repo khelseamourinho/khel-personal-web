@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "title": "Python",
+    "image": "/skills/python.svg",
+    "text": {
+      "id": "Placeholder: ganti dengan deskripsi asli. Contoh: membuat skrip otomatisasi dan pengolahan data.",
+      "en": "Placeholder: replace with the real description. Example: building automation and data-processing scripts."
+    }
+  },
+  {
+    "title": { "id": "Pengembangan Web", "en": "Web Development" },
+    "image": "/skills/javascript.svg",
+    "text": {
+      "id": ["Placeholder: JavaScript dasar", "Manipulasi DOM", "Ganti dengan daftar asli"],
+      "en": ["Placeholder: basic JavaScript", "DOM manipulation", "Replace with the real list"]
+    }
+  },
+  {
+    "title": "MySQL",
+    "image": "/skills/mysql.svg",
+    "text": {
+      "id": "Placeholder: ganti dengan deskripsi asli. Contoh: merancang tabel dan menulis query.",
+      "en": "Placeholder: replace with the real description. Example: designing tables and writing queries."
+    }
+  },
+  {
+    "title": "GitHub",
+    "image": "/skills/github.svg",
+    "text": {
+      "id": ["Placeholder: commit dan branch", "Pull request", "Ganti dengan daftar asli"],
+      "en": ["Placeholder: commits and branches", "Pull requests", "Replace with the real list"]
+    }
+  },
+  {
+    "title": "Odoo",
+    "image": "skills/odoo-logo.webp",
+    "text": {
+      "id": [
+        "Dummy: modul penjualan, pembelian, dan inventori",
+        "Dummy: kustomisasi tampilan dan laporan",
+        "Dummy: integrasi dengan modul akuntansi",
+        "Ganti dengan daftar asli"
+      ],
+      "en": [
+        "Dummy: sales, purchase, and inventory modules",
+        "Dummy: customizing views and reports",
+        "Dummy: integration with the accounting module",
+        "Replace with the real list"
+      ]
+    }
+  }
+]
