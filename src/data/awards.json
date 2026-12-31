@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "award-1",
+    "title": { "id": "Penghargaan Contoh (DUMMY)", "en": "Sample Award (DUMMY)" },
+    "description": {
+      "id": "DUMMY: teks contoh untuk penghargaan. Ganti dengan deskripsi asli.",
+      "en": "DUMMY: sample text for an award. Replace with the real description."
+    },
+    "image": "awards/award-1.webp"
+  }
+]

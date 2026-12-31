@@ -1,0 +1,60 @@
+---
+import PortfolioRow, { type PortfolioCard } from './PortfolioRow.astro';
+import projectsData from '../data/projects.json';
+import certificatesData from '../data/certificates.json';
+import awardsData from '../data/awards.json';
+import { getCdnBaseUrl } from '../lib/env';
+import { itemImageUrl, projectPageUrl, projectThumbUrl, validateImageItems, validateProjects } from '../lib/portfolio';
+import type { Localized } from '../lib/types';
+const projects = validateProjects(projectsData);
+const certificates = validateImageItems(certificatesData, 'certificates.json');
+const awards = validateImageItems(awardsData, 'awards.json');
+const cdn = getCdnBaseUrl();
+const alt = (t: Localized) => t.en?.trim() || t.id;
+const projectCards: PortfolioCard[] = projects.map((p) => ({
+  key: `project:${p.id}`,
+  title: p.title,
+  description: p.description,
+  image: projectThumbUrl(p.id, cdn),
+  alt: alt(p.title),
+}));
+const certificateCards: PortfolioCard[] = certificates.map((c) => ({
+  key: `certificate:${c.id}`,
+  title: c.title,
+  description: c.description,
+  image: itemImageUrl(c.image, cdn),
+  alt: alt(c.title),
+}));
+const awardCards: PortfolioCard[] = awards.map((a) => ({
+  key: `award:${a.id}`,
+  title: a.title,
+  description: a.description,
+  image: itemImageUrl(a.image, cdn),
+  alt: alt(a.title),
+}));
+const modalItems = [
+  ...projects.map((p) => ({
+    key: `project:${p.id}`,
+    kind: 'project',
+    title: p.title,
+    description: p.description,
+    pages: p.pages,
+    // page-0.webp -> "…/page-" so the script can append "{n}.webp".
+    pageBase: projectPageUrl(p.id, 0, cdn).replace(/0\.webp$/, ''),
+  })),
+  ...certificates.map((c) => ({ key: `certificate:${c.id}`, kind: 'certificate', title: c.title, description: c.description, pages: 0, pageBase: '' })),
+  ...awards.map((a) => ({ key: `award:${a.id}`, kind: 'award', title: a.title, description: a.description, pages: 0, pageBase: '' })),
+];
+const any = projectCards.length + certificateCards.length + awardCards.length > 0;
+---
+{
+  any && (
+    <section id="portfolio" class="py-16 md:py-24">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">Portfolio</h2>
+      <PortfolioRow heading="Projects" cards={projectCards} />
+      <PortfolioRow heading="Certificates" cards={certificateCards} />
+      <PortfolioRow heading="Awards" cards={awardCards} />
+      <script type="application/json" id="portfolio-data" set:html={JSON.stringify(modalItems).replace(/</g, '\\u003c')} />
+    </section>
+  )
+}

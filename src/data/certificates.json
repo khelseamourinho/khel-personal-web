@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "certificate-1",
+    "title": { "id": "Sertifikat Contoh (DUMMY)", "en": "Sample Certificate (DUMMY)" },
+    "description": {
+      "id": "DUMMY: teks contoh untuk sertifikat.",
+      "en": "DUMMY: sample text for a certificate."
+    },
+    "image": "certificates/certificate-1/certificate-1.webp"
+  }
+]

@@ -54,14 +54,19 @@ export interface Skill {
   detail?: LocalizedRich;
 }
 
-/** Used by projects, certificates, and awards. */
-export interface GalleryItem {
-  /** Path under the CDN Base URL. */
+/** A project: card thumbnail and detail pages are derived from `id` and `pages`. */
+export interface Project {
+  id: string;
+  title: Localized;
+  description: Localized;
+  /** Number of page-n.webp files in projects/{id}/. 0 means description only. */
+  pages: number;
+}
+
+/** A certificate or award: one image path under the CDN (or "/" for public/). */
+export interface PortfolioImageItem {
+  id: string;
+  title: Localized;
+  description: Localized;
   image: string;
-  /** Optional smaller file with the same aspect ratio. */
-  thumb?: string;
-  /** Full-size image dimensions. */
-  width: number;
-  height: number;
-  text: Localized;
 }

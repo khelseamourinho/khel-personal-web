@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "project-1",
+    "title": { "id": "Proyek Contoh (DUMMY)", "en": "Sample Project (DUMMY)" },
+    "description": {
+      "id": "DUMMY: teks contoh untuk proyek. Ganti dengan deskripsi asli. Teks ini sengaja dibuat agak panjang supaya batas tiga baris pada kartu terlihat dan teks lengkap muncul di jendela Details.",
+      "en": "DUMMY: sample text for a project. Replace with the real description. This text is intentionally a bit long so the three-line limit on the card is visible and the full text appears in the Details dialog."
+    },
+    "pages": 0
+  }
+]

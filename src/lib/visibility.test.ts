@@ -24,7 +24,7 @@ describe('computeVisibility', () => {
     const v = computeVisibility({
       ...empty,
       education: [{ title: 'S1' }],
-      awards: [{ image: 'a.webp', width: 1, height: 1, text: { id: '', en: '' } }],
+      awards: [{ id: 'a', title: { id: 'a', en: 'a' }, description: { id: 'a', en: 'a' }, image: 'a.webp' }],
     });
     expect(v.groups.education).toBe(true);
     expect(v.groups.projects).toBe(false);

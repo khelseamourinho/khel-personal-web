@@ -1,4 +1,4 @@
-import type { Profile, Skill, TimelineEntry, GalleryItem } from './types';
+import type { Profile, Skill, TimelineEntry, Project, PortfolioImageItem } from './types';
 
 export type SectionId = 'home' | 'about' | 'skills' | 'portfolio' | 'contact';
 
@@ -8,9 +8,9 @@ export interface SiteData {
   organization: TimelineEntry[];
   education: TimelineEntry[];
   skills: Skill[];
-  projects: GalleryItem[];
-  certificates: GalleryItem[];
-  awards: GalleryItem[];
+  projects: Project[];
+  certificates: PortfolioImageItem[];
+  awards: PortfolioImageItem[];
 }
 
 export interface Visibility {

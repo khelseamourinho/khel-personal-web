@@ -1,0 +1,170 @@
+---
+import { splitGallery } from '../lib/gallery';
+import type { Localized } from '../lib/types';
+export interface PortfolioCard {
+  /** Opens the modal: "kind:id". */
+  key: string;
+  title: Localized;
+  description: Localized;
+  image: string;
+  alt: string;
+}
+interface Props {
+  heading: string;
+  cards: PortfolioCard[];
+}
+const { heading, cards } = Astro.props;
+const { visible, rest, showMore } = splitGallery(cards);
+const items = [...visible.map((c) => ({ c, hidden: false })), ...rest.map((c) => ({ c, hidden: true }))];
+const langs = ['id', 'en'] as const;
+const pick = (t: Localized, l: 'id' | 'en') => (t[l]?.trim() ? t[l] : t[l === 'id' ? 'en' : 'id']?.trim() ? t[l === 'id' ? 'en' : 'id'] : '');
+---
+{
+  cards.length > 0 && (
+    <div class="pf-row mt-10 first:mt-10" data-pf-row>
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="text-xl font-bold sm:text-2xl">{heading}</h3>
+        <div class="flex gap-2">
+          <button type="button" class="pf-arrow" data-pf-prev aria-label={`Scroll ${heading} left`} hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <button type="button" class="pf-arrow" data-pf-next aria-label={`Scroll ${heading} right`} hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+      <ul
+        class="pf-scroll mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-3 sm:gap-4"
+        data-pf-scroll
+        tabindex="-1"
+      >
+        {items.map(({ c, hidden }) => (
+          <li
+            class="pf-card flex w-[min(78vw,20rem)] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-surface"
+            hidden={hidden}
+            data-pf-extra={hidden ? '' : undefined}
+          >
+            <img
+              src={c.image}
+              alt={c.alt}
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              class="aspect-video w-full bg-bg object-contain"
+            />
+            <div class="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:p-4">
+              <h4 class="break-words text-base font-bold leading-snug sm:text-lg">
+                {langs.map((l) => (
+                  <span class="lt" data-l={l}>{pick(c.title, l)}</span>
+                ))}
+              </h4>
+              {langs.map((l) => (
+                <p class="lt line-clamp-3 break-words text-xs text-muted sm:text-sm" data-l={l}>
+                  {pick(c.description, l)}
+                </p>
+              ))}
+              <button
+                type="button"
+                data-pf-open={c.key}
+                aria-haspopup="dialog"
+                class="mt-auto inline-flex min-h-11 cursor-pointer items-center gap-1 self-start border-0 bg-transparent p-0 text-sm font-semibold text-accent transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Details
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+          </li>
+        ))}
+        {showMore && (
+          <li class="flex shrink-0 snap-start items-center" data-pf-more-item>
+            <button
+              type="button"
+              data-pf-more
+              class="min-h-11 cursor-pointer whitespace-nowrap rounded-lg border border-accent bg-transparent px-4 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+            >
+              Show more
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  )
+}
+<style>
+  .pf-card[hidden] {
+    display: none;
+  }
+  .pf-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) var(--color-surface);
+  }
+  .pf-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+  .pf-scroll::-webkit-scrollbar-track {
+    background: var(--color-surface);
+    border-radius: 999px;
+  }
+  .pf-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 999px;
+  }
+  .pf-arrow {
+    display: none;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-accent);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+  .pf-arrow:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+  .pf-arrow:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+  }
+  @media (min-width: 48rem) {
+    .pf-arrow:not([hidden]) {
+      display: inline-flex;
+    }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pf-row]').forEach((row) => {
+    const scroller = row.querySelector<HTMLElement>('[data-pf-scroll]');
+    const prev = row.querySelector<HTMLButtonElement>('[data-pf-prev]');
+    const next = row.querySelector<HTMLButtonElement>('[data-pf-next]');
+    if (!scroller || !prev || !next) return;
+    const update = () => {
+      const overflow = scroller.scrollWidth > scroller.clientWidth + 1;
+      prev.hidden = next.hidden = !overflow;
+      prev.disabled = scroller.scrollLeft <= 1;
+      next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1;
+    };
+    const step = (dir: number) => {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scroller.scrollBy({ left: dir * scroller.clientWidth * 0.8, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    row.querySelector<HTMLButtonElement>('[data-pf-more]')?.addEventListener('click', () => {
+      scroller.querySelectorAll<HTMLElement>('[data-pf-extra]').forEach((li) => {
+        li.hidden = false;
+      });
+      row.querySelector('[data-pf-more-item]')?.remove();
+      update();
+    });
+    update();
+    // Images change the scroll width after they load.
+    scroller.querySelectorAll('img').forEach((img) => img.addEventListener('load', update, { once: true }));
+  });
+</script>
