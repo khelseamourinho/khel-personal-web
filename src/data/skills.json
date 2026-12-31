@@ -3,8 +3,18 @@
     "title": "Python",
     "image": "/skills/python.svg",
     "text": {
-      "id": "Placeholder: ganti dengan deskripsi asli. Contoh: membuat skrip otomatisasi dan pengolahan data.",
-      "en": "Placeholder: replace with the real description. Example: building automation and data-processing scripts."
+           "id": [
+        "Dummy: modul penjualan, pembelian, dan inventori",
+        "Dummy: kustomisasi tampilan dan laporan",
+        "Dummy: integrasi dengan modul akuntansi",
+        "Ganti dengan daftar asli"
+      ],
+      "en": [
+        "Dummy: sales, purchase, and inventory modules",
+        "Dummy: customizing views and reports",
+        "Dummy: integration with the accounting module",
+        "Replace with the real list"
+      ]
     }
   },
   {
@@ -21,6 +31,10 @@
     "text": {
       "id": "Placeholder: ganti dengan deskripsi asli. Contoh: merancang tabel dan menulis query.",
       "en": "Placeholder: replace with the real description. Example: designing tables and writing queries."
+    },
+    "detail": {
+      "id": "Placeholder: penjelasan singkat satu kalimat tentang MySQL.",
+      "en": "Placeholder: a short one-sentence explanation about MySQL."
     }
   },
   {

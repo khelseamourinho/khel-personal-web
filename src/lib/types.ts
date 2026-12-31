@@ -50,6 +50,8 @@ export interface Skill {
   title: string | Localized;
   image?: string;
   text?: LocalizedRich;
+  /** Long description for the "More details" dialog. Falls back to `text` when empty. */
+  detail?: LocalizedRich;
 }
 
 /** Used by projects, certificates, and awards. */

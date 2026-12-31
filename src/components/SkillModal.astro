@@ -1,0 +1,335 @@
+<dialog id="skill-modal" class="sk-modal" aria-labelledby="skill-modal-title">
+  <div class="sk-panel">
+    <header class="sk-header">
+      <h2 id="skill-modal-title" class="sk-title">
+        <span class="lt" data-l="id" data-sk-title-id></span><span class="lt" data-l="en" data-sk-title-en></span>
+      </h2>
+      <button type="button" class="sk-btn sk-btn-outline sk-icon sk-close" data-sk-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </header>
+    <div class="sk-body-wrap">
+      <div class="sk-body" tabindex="-1" data-sk-body>
+        <img data-sk-image class="sk-img" alt="" decoding="async" hidden />
+        <div class="sk-content" data-sk-content></div>
+      </div>
+      <div class="sk-fade" data-sk-fade aria-hidden="true"><span>Scroll to see more</span></div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .sk-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100vw - 24px), 38rem);
+    max-width: none;
+    height: auto;
+    max-height: 85svh;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--color-border));
+    border-radius: 1rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+  }
+  .sk-modal:not([open]) {
+    display: none;
+  }
+  .sk-modal[open] {
+    animation: sk-pop-in 200ms ease-out;
+  }
+  .sk-modal[open]::backdrop {
+    animation: sk-fade-in 200ms ease-out;
+  }
+  .sk-modal.closing {
+    animation: sk-pop-out 180ms ease-in forwards;
+  }
+  .sk-modal.closing::backdrop {
+    animation: sk-fade-out 180ms ease-in forwards;
+  }
+  .sk-modal::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  @keyframes sk-pop-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes sk-pop-out {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.96); }
+  }
+  @keyframes sk-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes sk-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sk-modal[open],
+    .sk-modal[open]::backdrop,
+    .sk-modal.closing,
+    .sk-modal.closing::backdrop {
+      animation: none;
+    }
+  }
+  .sk-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: 85svh;
+  }
+  .sk-header {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+  .sk-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding-left: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .sk-body-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .sk-body {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0.75rem 0.75rem 3rem;
+    outline: none;
+    scrollbar-gutter: stable;
+  }
+  @media (min-width: 40rem) {
+    .sk-body {
+      padding: 1rem 1rem 3rem;
+    }
+  }
+  /* Visible scrollbar: Chromium/Safari first, Firefox as fallback. */
+  .sk-body::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  .sk-body::-webkit-scrollbar-track {
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-border);
+  }
+  .sk-body::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-accent) 70%, var(--color-muted));
+    border: 2px solid var(--color-surface);
+    border-radius: 999px;
+  }
+  .sk-body::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .sk-body {
+      scrollbar-width: auto;
+      scrollbar-color: var(--color-accent) var(--color-surface);
+    }
+  }
+  .sk-fade {
+    position: absolute;
+    left: 0;
+    right: 12px;
+    bottom: 0;
+    height: 3.5rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 0.375rem;
+    background: linear-gradient(to bottom, transparent, var(--color-bg));
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .sk-fade.hidden {
+    opacity: 0;
+  }
+  .sk-img {
+    display: block;
+    width: 100%;
+    max-width: 14rem;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 1rem;
+    object-fit: contain;
+  }
+  .sk-img[hidden] {
+    display: none;
+  }
+  .sk-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.6;
+  }
+  .sk-content :global(p) {
+    margin: 0;
+  }
+  .sk-content :global(ul) {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .sk-content :global(li + li) {
+    margin-top: 0.25rem;
+  }
+  .sk-btn {
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    padding: 0 0.75rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    font-weight: 600;
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
+  }
+  .sk-icon {
+    padding: 0;
+    background: transparent;
+  }
+  .sk-btn-outline {
+    color: var(--color-accent);
+  }
+  .sk-btn:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+  .sk-btn-outline:hover:not(:disabled) {
+    background: var(--color-accent);
+    color: var(--color-bg);
+    opacity: 1;
+  }
+  .sk-btn:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('skill-modal') as HTMLDialogElement | null;
+  if (dialog) {
+    const body = dialog.querySelector<HTMLElement>('[data-sk-body]');
+    const content = dialog.querySelector<HTMLElement>('[data-sk-content]');
+    const fade = dialog.querySelector<HTMLElement>('[data-sk-fade]');
+    const titleId = dialog.querySelector<HTMLElement>('[data-sk-title-id]');
+    const titleEn = dialog.querySelector<HTMLElement>('[data-sk-title-en]');
+    const image = dialog.querySelector<HTMLImageElement>('[data-sk-image]');
+    let opener: HTMLElement | null = null;
+
+    const updateFade = () => {
+      if (!body || !fade) return;
+      const noOverflow = body.scrollHeight <= body.clientHeight + 1;
+      const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 8;
+      fade.classList.toggle('hidden', noOverflow || atBottom);
+    };
+
+    body?.addEventListener('scroll', updateFade, { passive: true });
+    image?.addEventListener('load', updateFade);
+    window.addEventListener('resize', updateFade);
+
+    const open = (trigger: HTMLElement) => {
+      if (dialog.open) return;
+      const index = trigger.dataset.skillOpen ?? '';
+      const tpl = Array.from(document.querySelectorAll<HTMLTemplateElement>('template[data-skill-detail]')).find(
+        (t) => t.dataset.skillDetail === index,
+      );
+      if (!tpl) return;
+      dialog.classList.remove('closing');
+      opener = trigger;
+      content?.replaceChildren(tpl.content.cloneNode(true));
+      const tId = tpl.dataset.titleId ?? '';
+      const tEn = tpl.dataset.titleEn ?? '';
+      if (titleId) titleId.textContent = tId || tEn;
+      if (titleEn) titleEn.textContent = tEn || tId;
+      if (image) {
+        const src = tpl.dataset.image ?? '';
+        if (src) {
+          image.setAttribute('src', src);
+          image.hidden = false;
+        } else {
+          image.removeAttribute('src');
+          image.hidden = true;
+        }
+      }
+      document.documentElement.style.overflow = 'hidden';
+      dialog.showModal();
+      // Reset after showModal: scrollTop is ignored while the dialog is display:none.
+      if (body) body.scrollTop = 0;
+      body?.focus({ preventScroll: true });
+      updateFade();
+    };
+
+    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer: number | undefined;
+
+    const finish = () => {
+      window.clearTimeout(timer);
+      dialog.classList.remove('closing');
+      if (dialog.open) dialog.close();
+    };
+
+    const close = () => {
+      if (!dialog.open || dialog.classList.contains('closing')) return;
+      if (reduceMotion()) {
+        finish();
+        return;
+      }
+      dialog.classList.add('closing');
+      // Fallback in case animationend never fires.
+      timer = window.setTimeout(finish, 400);
+    };
+
+    dialog.addEventListener('animationend', (e) => {
+      if (e.target === dialog && dialog.classList.contains('closing')) finish();
+    });
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      opener?.focus();
+    });
+
+    // Backdrop close: pointerdown and click must both target the dialog element itself.
+    let downOnBackdrop = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      downOnBackdrop = e.target === dialog;
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog && downOnBackdrop) close();
+      downOnBackdrop = false;
+    });
+    dialog.addEventListener('cancel', (e) => e.preventDefault());
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') e.preventDefault();
+    });
+
+    dialog.querySelector('[data-sk-close]')?.addEventListener('click', close);
+    document.querySelectorAll<HTMLElement>('[data-skill-open]').forEach((btn) => {
+      btn.addEventListener('click', () => open(btn));
+    });
+  }
+</script>

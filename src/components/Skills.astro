@@ -3,17 +3,20 @@ import skillsData from '../data/skills.json';
 import LocalText from './LocalText.astro';
 import { getCdnBaseUrl } from '../lib/env';
 import { pickRich, pickTitle } from '../lib/i18n';
-import { skillImageUrl, validateSkills } from '../lib/skills';
+import { hasDetail, resolveDetail, skillImageUrl, validateSkills } from '../lib/skills';
 import type { Lang } from '../lib/types';
 
 const skills = validateSkills(skillsData);
 const cdn = getCdnBaseUrl();
 const langs: Lang[] = ['id', 'en'];
 
-const cards = skills.map((s) => ({
+const cards = skills.map((s, index) => ({
+  index,
+  hasDetail: hasDetail(s),
   title: { id: pickTitle(s.title, 'id'), en: pickTitle(s.title, 'en') },
   alt: pickTitle(s.title, 'en') || pickTitle(s.title, 'id'),
   image: s.image ? skillImageUrl(s.image, cdn) : '',
+  detail: langs.map((l) => ({ lang: l, value: resolveDetail(s, l) })),
   text: s.text ? langs.map((l) => ({ lang: l, value: pickRich(s.text!, l) })) : [],
 }));
 ---
@@ -44,7 +47,7 @@ const cards = skills.map((s) => ({
               {c.text.map(({ lang, value }) =>
                 Array.isArray(value) ? (
                   value.length > 0 && (
-                    <ul class="lt list-disc space-y-1 pl-4 text-xs text-muted sm:text-sm" data-l={lang}>
+                    <ul class="lt line-clamp-6 list-disc space-y-1 pl-4 text-xs text-muted sm:text-sm" data-l={lang}>
                       {value.map((item) => (
                         <li class="break-words">{item}</li>
                       ))}
@@ -52,16 +55,54 @@ const cards = skills.map((s) => ({
                   )
                 ) : (
                   value && (
-                    <p class="lt break-words text-xs text-muted sm:text-sm" data-l={lang}>
+                    <p class="lt line-clamp-6 break-words text-xs text-muted sm:text-sm" data-l={lang}>
                       {value}
                     </p>
                   )
                 ),
               )}
+              {c.hasDetail && (
+                <button
+                  type="button"
+                  data-skill-open={c.index}
+                  aria-haspopup="dialog"
+                  class="skill-more mt-auto inline-flex min-h-11 cursor-pointer items-center self-start border-0 bg-transparent p-0 text-left text-xs text-muted underline underline-offset-2 transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:text-sm"
+                >
+                  More details
+                </button>
+              )}
             </div>
           </li>
         ))}
       </ul>
+      {cards
+        .filter((c) => c.hasDetail)
+        .map((c) => (
+          <template
+            data-skill-detail={c.index}
+            data-title-id={c.title.id}
+            data-title-en={c.title.en}
+            data-image={c.image}
+          >
+            {c.detail.map(({ lang, value }) =>
+              Array.isArray(value) ? (
+                value.length > 0 && (
+                  <ul class="lt" data-l={lang}>
+                    {value.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )
+              ) : (
+                value && (
+                  <p class="lt" data-l={lang}>
+                    {value}
+                  </p>
+                )
+              ),
+            )}
+          </template>
+        ))}
     </section>
   )
 }
