@@ -34,13 +34,13 @@ const pick = (t: Localized, l: 'id' | 'en') => (t[l]?.trim() ? t[l] : t[l === 'i
         </div>
       </div>
       <ul
-        class="pf-scroll mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-3 sm:gap-4"
+        class="pf-scroll mt-1 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-2 py-3 -mx-2 sm:gap-4"
         data-pf-scroll
         tabindex="-1"
       >
         {items.map(({ c, hidden }) => (
           <li
-            class="pf-card flex w-[min(78vw,20rem)] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-surface"
+            class="pf-card card-zoom flex w-[min(78vw,20rem)] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-surface"
             hidden={hidden}
             data-pf-extra={hidden ? '' : undefined}
           >

@@ -28,7 +28,7 @@ const cards = skills.map((s, index) => ({
       {/* Columns: change the grid-cols classes below (2 on phones, 6 from lg). */}
       <ul class="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-6 lg:gap-4">
         {cards.map((c) => (
-          <li class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface">
+          <li class="card-zoom flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface">
             {c.image && (
               <img
                 src={c.image}
