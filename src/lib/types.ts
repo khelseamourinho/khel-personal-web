@@ -13,6 +13,8 @@ export interface Profile {
   bio: Localized;
   email: string;
   socials: { instagram: string; linkedin: string; github: string };
+  /** Display text for each social link. Falls back to the URL when empty. */
+  socialLabels?: { instagram?: string; linkedin?: string; github?: string };
 }
 
 export interface CvData {
